@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Guaca – Simulador Segunda Vuelta Colombia 2026</title>
+    <meta name="description" content="Simulador interactivo de la segunda vuelta presidencial en Colombia 2026. Análisis de transferencia de votos, proyección geográfica y modelo matemático AtlasIntel. Proyecto La Guaca.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body>
+
+    <!-- Bandera tricolor fija en la parte superior -->
+    <div class="colombia-flag-top">
+        <div class="flag-yellow"></div>
+        <div class="flag-blue"></div>
+        <div class="flag-red"></div>
+    </div>
+
+    <!-- Fondo con gradientes -->
+    <div class="emblematic-bg"></div>
+
+    <div class="premium-container">
+
+        <!-- ===== HERO ===== -->
+        <header class="hero" id="inicio">
+            <div class="badge">PROYECTO EXCLUSIVO · LA GUACA</div>
+            <h1 class="title">Decisión <span class="year">2026</span></h1>
+            <h2 class="subtitle">Simulador Oficial de Segunda Vuelta Presidencial</h2>
+            <p class="group-dedication">Página hecha para Kempez Lozada, Gustavo Galvis, Douglas Acencio, Tony Rodriguez, Alfonso, El Estanco, Jose Manuel Moreno, Mike e Ivan Cruz, los miembros del grupo de La Guaca</p>
+            <p class="group-slogan">"Más allá de la derecha o la izquierda, lo importante es que el país avance. Que el pueblo elija con sabiduría y que el resultado traiga progreso, oportunidades y bienestar para todos."</p>
+            <p class="group-copyright">© 2026 NMS</p>
+            <div class="divider-col"></div>
+            <p class="hero-desc">Analiza los escenarios electorales, reasigna los votos de los candidatos que no pasaron a segunda vuelta y proyecta el resultado final con el modelo matemático AtlasIntel.</p>
+
+            <!-- Stats rápidas -->
+            <div class="quick-stats">
+                <div class="qs-card">
+                    <span class="qs-num">23.685.329</span>
+                    <span class="qs-label">Votos válidos totales</span>
+                </div>
+                <div class="qs-card">
+                    <span class="qs-num">2</span>
+                    <span class="qs-label">Candidatos en segunda vuelta</span>
+                </div>
+                <div class="qs-card">
+                    <span class="qs-num">3.635.318</span>
+                    <span class="qs-label">Votos en disputa</span>
+                </div>
+                <div class="qs-card">
+                    <span class="qs-num">67.28%</span>
+                    <span class="qs-label">Participación primera vuelta</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+
+            <!-- ===== REGISTRO DE SIMPATIZANTES (DISCRETO Y DELICADO) ===== -->
+            <section class="supporters-registry premium-card" id="registro-simpatizantes">
+                <div class="registry-header">
+                    <span class="badge" style="margin-bottom: 0.8rem;">Comunidad</span>
+                    <h3>Registro de Simpatizantes La Guaca</h3>
+                    <p class="registry-desc">Registra tu nombre a favor de tu candidato predilecto para participar en el conteo ciudadano del simulador.</p>
+                </div>
+                <div class="registry-form">
+                    <input type="text" id="supporter-name" placeholder="Tu nombre..." maxlength="20">
+                    <select id="supporter-choice">
+                        <option value="e">Apoyar a De la Espriella</option>
+                        <option value="c">Apoyar a Iván Cepeda</option>
+                    </select>
+                    <button type="button" id="add-supporter-btn">Registrar Apoyo ✍️</button>
+                </div>
+                <div class="registry-lists">
+                    <div class="list-column column-blue">
+                        <div class="column-header">
+                            <span>Apoyos a De la Espriella</span>
+                            <strong id="count-e">0</strong>
+                        </div>
+                        <div class="names-list" id="list-e">
+                            <!-- Nombres de Espriella -->
+                        </div>
+                    </div>
+                    <div class="list-column column-red">
+                        <div class="column-header">
+                            <span>Apoyos a Iván Cepeda</span>
+                            <strong id="count-c">0</strong>
+                        </div>
+                        <div class="names-list" id="list-c">
+                            <!-- Nombres de Cepeda -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ARENA DE CANDIDATOS ===== -->
+            <section class="candidates-arena" id="candidatos" aria-label="Candidatos segunda vuelta">
+
+                <!-- Abelardo de la Espriella -->
+                <article class="candidate-card premium-card right-wing" id="card-espriella">
+                    <div class="candidate-portrait">
+                        <img src="abelardo.jpg" alt="Abelardo de la Espriella" onerror="this.src='https://via.placeholder.com/200x200/0a0f18/3b82f6?text=AE'">
+                    </div>
+                    <div class="candidate-info">
+                        <span class="party-tag tag-blue">Defensores de la Patria</span>
+                        <h3>Abelardo de la<br>Espriella</h3>
+                        <a href="https://defensoresdelapatria.com/" target="_blank" rel="noopener" class="candidate-web-link">defensoresdelapatria.com 🔗</a>
+                        <div class="winner-badge" id="winner-badge-espriella">👑 VA GANANDO</div>
+                        <div class="stats-box">
+                            <div class="stat-row base-stat">
+                                <span>Votos 1ª Vuelta</span>
+                                <strong>10.361.499</strong>
+                            </div>
+                            <div class="stat-row projected-stat">
+                                <span>Proyección Final</span>
+                                <strong class="glow-text" id="total-espriella">10.361.499</strong>
+                            </div>
+                        </div>
+                        <div class="progress-wrap">
+                            <div class="pct-badge badge-blue" id="pct-espriella">43.74%</div>
+                            <div class="progress-track">
+                                <div class="progress-fill fill-blue" id="progress-espriella" style="width:43.74%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VS -->
+                <div class="vs-emblem" aria-hidden="true">
+                    <span>VS</span>
+                </div>
+
+                <!-- Iván Cepeda -->
+                <article class="candidate-card premium-card left-wing" id="card-cepeda">
+                    <div class="candidate-portrait">
+                        <img src="Cepeda04.webp" alt="Iván Cepeda" onerror="this.src='https://via.placeholder.com/200x200/0a0f18/f43f5e?text=IC'">
+                    </div>
+                    <div class="candidate-info">
+                        <span class="party-tag tag-red">Pacto Histórico</span>
+                        <h3>Iván<br>Cepeda</h3>
+                        <a href="https://ivancepedacastro.com/" target="_blank" rel="noopener" class="candidate-web-link">ivancepedacastro.com 🔗</a>
+                        <div class="winner-badge hidden" id="winner-badge-cepeda">👑 VA GANANDO</div>
+                        <div class="stats-box">
+                            <div class="stat-row base-stat">
+                                <span>Votos 1ª Vuelta</span>
+                                <strong>9.688.361</strong>
+                            </div>
+                            <div class="stat-row projected-stat">
+                                <span>Proyección Final</span>
+                                <strong class="glow-text" id="total-cepeda">9.688.361</strong>
+                            </div>
+                        </div>
+                        <div class="progress-wrap">
+                            <div class="pct-badge badge-red" id="pct-cepeda">40.90%</div>
+                            <div class="progress-track">
+                                <div class="progress-fill fill-red" id="progress-cepeda" style="width:40.90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ===== NOTA DE DIFERENCIA ===== -->
+            <div class="diff-banner premium-card" id="diff-banner">
+                <span class="diff-label">Diferencia actual en proyección:</span>
+                <span class="diff-value" id="diff-value">+672.138 votos a favor de Espriella</span>
+            </div>
+
+            <!-- ===== PANEL DE ALIANZAS (6 CANDIDATOS + ABSTENCIÓN) ===== -->
+            <section class="simulation-panel premium-card" id="simulador" aria-label="Simulador de transferencia de votos">
+                <div class="panel-header">
+                    <div class="badge">SIMULADOR INTERACTIVO</div>
+                    <h3>Panel de Alianzas y Transferencia de Votos</h3>
+                    <p>Basado en el Modelo AtlasIntel de transferencias. Ajusta los controles para proyectar hacia dónde se dirigen los votos de cada candidato. Los porcentajes se distribuyen entre Espriella, Cepeda y Abstención.</p>
+                    <div class="atlas-legend">
+                        <span class="leg-item leg-blue">■ De la Espriella</span>
+                        <span class="leg-item leg-red">■ Cepeda</span>
+                        <span class="leg-item leg-gray">■ Abstención</span>
+                    </div>
+                </div>
+
+                <div class="sliders-grid" id="sliders-grid">
+
+                    <!-- PALOMA VALENCIA -->
+                    <div class="slider-group" id="group-paloma">
+                        <div class="slider-info">
+                            <div>
+                                <div class="pool-name">Paloma Valencia <span>(Centro Democrático)</span></div>
+                                <div class="pool-sub">Tendencia derecha · Modelo: 76.4% → Espriella</div>
+                            </div>
+                            <div class="pool-count">1.639.685 votos</div>
+                        </div>
+                        <div class="three-way-control">
+                            <div class="tw-col tw-blue">
+                                <label>Espriella</label>
+                                <input type="number" min="0" max="100" value="76" class="pct-input" data-candidate="paloma" data-party="e" id="inp-e-paloma">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-red">
+                                <label>Cepeda</label>
+                                <input type="number" min="0" max="100" value="4" class="pct-input" data-candidate="paloma" data-party="c" id="inp-c-paloma">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-gray">
+                                <label>Abstención</label>
+                                <span class="abs-display" id="abs-paloma">20%</span>
+                            </div>
+                        </div>
+                        <div class="three-bar-wrap">
+                            <div class="bar-fill bar-blue" id="bar-e-paloma" style="width:76%"></div>
+                            <div class="bar-fill bar-red" id="bar-c-paloma" style="width:4%"></div>
+                            <div class="bar-fill bar-gray" id="bar-abs-paloma" style="width:20%"></div>
+                        </div>
+                        <div class="votes-preview">
+                            <span class="vp-blue" id="vp-e-paloma">+1.246.162</span>
+                            <span class="vp-red" id="vp-c-paloma">+65.587</span>
+                            <span class="vp-gray" id="vp-abs-paloma">327.937 se abstienen</span>
+                        </div>
+                    </div>
+
+                    <!-- SERGIO FAJARDO -->
+                    <div class="slider-group" id="group-fajardo">
+                        <div class="slider-info">
+                            <div>
+                                <div class="pool-name">Sergio Fajardo <span>(Dignidad &amp; Compromiso)</span></div>
+                                <div class="pool-sub">Tendencia centro · Modelo: 31% → Espriella · 34% → Cepeda</div>
+                            </div>
+                            <div class="pool-count">1.009.073 votos</div>
+                        </div>
+                        <div class="three-way-control">
+                            <div class="tw-col tw-blue">
+                                <label>Espriella</label>
+                                <input type="number" min="0" max="100" value="31" class="pct-input" data-candidate="fajardo" data-party="e" id="inp-e-fajardo">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-red">
+                                <label>Cepeda</label>
+                                <input type="number" min="0" max="100" value="34" class="pct-input" data-candidate="fajardo" data-party="c" id="inp-c-fajardo">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-gray">
+                                <label>Abstención</label>
+                                <span class="abs-display" id="abs-fajardo">35%</span>
+                            </div>
+                        </div>
+                        <div class="three-bar-wrap">
+                            <div class="bar-fill bar-blue" id="bar-e-fajardo" style="width:31%"></div>
+                            <div class="bar-fill bar-red" id="bar-c-fajardo" style="width:34%"></div>
+                            <div class="bar-fill bar-gray" id="bar-abs-fajardo" style="width:35%"></div>
+                        </div>
+                        <div class="votes-preview">
+                            <span class="vp-blue" id="vp-e-fajardo">+312.813</span>
+                            <span class="vp-red" id="vp-c-fajardo">+343.085</span>
+                            <span class="vp-gray" id="vp-abs-fajardo">353.176 se abstienen</span>
+                        </div>
+                    </div>
+
+                    <!-- CLAUDIA LÓPEZ -->
+                    <div class="slider-group" id="group-claudia">
+                        <div class="slider-info">
+                            <div>
+                                <div class="pool-name">Claudia López <span>(Alianza Verde)</span></div>
+                                <div class="pool-sub">225.517 votos · Tendencia: mayoría hacia Cepeda</div>
+                            </div>
+                            <div class="pool-count">225.517 votos</div>
+                        </div>
+                        <div class="three-way-control">
+                            <div class="tw-col tw-blue">
+                                <label>Espriella</label>
+                                <input type="number" min="0" max="100" value="15" class="pct-input" data-candidate="claudia" data-party="e" id="inp-e-claudia">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-red">
+                                <label>Cepeda</label>
+                                <input type="number" min="0" max="100" value="55" class="pct-input" data-candidate="claudia" data-party="c" id="inp-c-claudia">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-gray">
+                                <label>Abstención</label>
+                                <span class="abs-display" id="abs-claudia">30%</span>
+                            </div>
+                        </div>
+                        <div class="three-bar-wrap">
+                            <div class="bar-fill bar-blue" id="bar-e-claudia" style="width:15%"></div>
+                            <div class="bar-fill bar-red" id="bar-c-claudia" style="width:55%"></div>
+                            <div class="bar-fill bar-gray" id="bar-abs-claudia" style="width:30%"></div>
+                        </div>
+                        <div class="votes-preview">
+                            <span class="vp-blue" id="vp-e-claudia">+33.828</span>
+                            <span class="vp-red" id="vp-c-claudia">+124.034</span>
+                            <span class="vp-gray" id="vp-abs-claudia">67.655 se abstienen</span>
+                        </div>
+                    </div>
+
+                    <!-- SANTIAGO BOTERO -->
+                    <div class="slider-group" id="group-botero">
+                        <div class="slider-info">
+                            <div>
+                                <div class="pool-name">Santiago Botero <span>(Movimiento independiente)</span></div>
+                                <div class="pool-sub">206.140 votos · Voto anti-establecimiento</div>
+                            </div>
+                            <div class="pool-count">206.140 votos</div>
+                        </div>
+                        <div class="three-way-control">
+                            <div class="tw-col tw-blue">
+                                <label>Espriella</label>
+                                <input type="number" min="0" max="100" value="40" class="pct-input" data-candidate="botero" data-party="e" id="inp-e-botero">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-red">
+                                <label>Cepeda</label>
+                                <input type="number" min="0" max="100" value="30" class="pct-input" data-candidate="botero" data-party="c" id="inp-c-botero">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-gray">
+                                <label>Abstención</label>
+                                <span class="abs-display" id="abs-botero">30%</span>
+                            </div>
+                        </div>
+                        <div class="three-bar-wrap">
+                            <div class="bar-fill bar-blue" id="bar-e-botero" style="width:40%"></div>
+                            <div class="bar-fill bar-red" id="bar-c-botero" style="width:30%"></div>
+                            <div class="bar-fill bar-gray" id="bar-abs-botero" style="width:30%"></div>
+                        </div>
+                        <div class="votes-preview">
+                            <span class="vp-blue" id="vp-e-botero">+82.456</span>
+                            <span class="vp-red" id="vp-c-botero">+61.842</span>
+                            <span class="vp-gray" id="vp-abs-botero">61.842 se abstienen</span>
+                        </div>
+                    </div>
+
+                    <!-- OTROS MINORITARIOS -->
+                    <div class="slider-group" id="group-otros">
+                        <div class="slider-info">
+                            <div>
+                                <div class="pool-name">Otros candidatos minoritarios</div>
+                                <div class="pool-sub">Suma de candidatos con menos del 0.5% · Votos dispersos</div>
+                            </div>
+                            <div class="pool-count">148.094 votos</div>
+                        </div>
+                        <div class="three-way-control">
+                            <div class="tw-col tw-blue">
+                                <label>Espriella</label>
+                                <input type="number" min="0" max="100" value="35" class="pct-input" data-candidate="otros" data-party="e" id="inp-e-otros">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-red">
+                                <label>Cepeda</label>
+                                <input type="number" min="0" max="100" value="25" class="pct-input" data-candidate="otros" data-party="c" id="inp-c-otros">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-gray">
+                                <label>Abstención</label>
+                                <span class="abs-display" id="abs-otros">40%</span>
+                            </div>
+                        </div>
+                        <div class="three-bar-wrap">
+                            <div class="bar-fill bar-blue" id="bar-e-otros" style="width:35%"></div>
+                            <div class="bar-fill bar-red" id="bar-c-otros" style="width:25%"></div>
+                            <div class="bar-fill bar-gray" id="bar-abs-otros" style="width:40%"></div>
+                        </div>
+                        <div class="votes-preview">
+                            <span class="vp-blue" id="vp-e-otros">+51.833</span>
+                            <span class="vp-red" id="vp-c-otros">+37.024</span>
+                            <span class="vp-gray" id="vp-abs-otros">59.238 se abstienen</span>
+                        </div>
+                    </div>
+
+                    <!-- VOTO EN BLANCO INICIAL -->
+                    <div class="slider-group" id="group-blanco">
+                        <div class="slider-info">
+                            <div>
+                                <div class="pool-name">Voto en Blanco &amp; Nulos <span>(Primera Vuelta)</span></div>
+                                <div class="pool-sub">406.809 votos · Alta probabilidad de abstención en segunda vuelta</div>
+                            </div>
+                            <div class="pool-count">406.809 votos</div>
+                        </div>
+                        <div class="three-way-control">
+                            <div class="tw-col tw-blue">
+                                <label>Espriella</label>
+                                <input type="number" min="0" max="100" value="10" class="pct-input" data-candidate="blanco" data-party="e" id="inp-e-blanco">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-red">
+                                <label>Cepeda</label>
+                                <input type="number" min="0" max="100" value="10" class="pct-input" data-candidate="blanco" data-party="c" id="inp-c-blanco">
+                                <span class="pct-sym">%</span>
+                            </div>
+                            <div class="tw-col tw-gray">
+                                <label>Abstención</label>
+                                <span class="abs-display" id="abs-blanco">80%</span>
+                            </div>
+                        </div>
+                        <div class="three-bar-wrap">
+                            <div class="bar-fill bar-blue" id="bar-e-blanco" style="width:10%"></div>
+                            <div class="bar-fill bar-red" id="bar-c-blanco" style="width:10%"></div>
+                            <div class="bar-fill bar-gray" id="bar-abs-blanco" style="width:80%"></div>
+                        </div>
+                        <div class="votes-preview">
+                            <span class="vp-blue" id="vp-e-blanco">+40.681</span>
+                            <span class="vp-red" id="vp-c-blanco">+40.681</span>
+                            <span class="vp-gray" id="vp-abs-blanco">325.447 se abstienen</span>
+                        </div>
+                    </div>
+
+                </div><!-- /sliders-grid -->
+
+                <!-- Resumen total del simulador -->
+                <div class="simulation-summary">
+                    <div class="sim-result-bar">
+                        <div class="srb-blue" id="srb-blue" style="width:50%"></div>
+                        <div class="srb-red" id="srb-red" style="width:50%"></div>
+                    </div>
+                    <div class="sim-totals">
+                        <div class="sim-total blue-side">
+                            <span class="sim-name">De la Espriella</span>
+                            <span class="sim-votes" id="sim-total-e">10.361.499</span>
+                            <span class="sim-pct" id="sim-pct-e">43.74%</span>
+                        </div>
+                        <div class="sim-divider">vs</div>
+                        <div class="sim-total red-side">
+                            <span class="sim-name">Cepeda</span>
+                            <span class="sim-votes" id="sim-total-c">9.688.361</span>
+                            <span class="sim-pct" id="sim-pct-c">40.90%</span>
+                        </div>
+                    </div>
+                    <div class="abstention-note">
+                        <span>Votos que no participarían en 2ª vuelta (abstención proyectada):</span>
+                        <strong id="total-abs">0</strong>
+                    </div>
+                    <button class="download-pdf-btn-wide" id="download-simulation-pdf-wide" type="button">📄 Descargar la simulación de La Guaca</button>
+                    <button class="reset-btn" id="reset-btn" type="button">↺ Restablecer al Modelo AtlasIntel</button>
+                </div>
+
+                <div class="total-valid-votes">
+                    Votos Válidos Escrutados en 1ª Vuelta: <strong>23.685.329</strong> &nbsp;|&nbsp;
+                    Votos en Disputa: <strong>3.635.318</strong>
+                </div>
+
+            </section>
+
+            <!-- ===== SECCIÓN GEOGRÁFICA ===== -->
+            <section class="geo-section" id="geografia" aria-label="Proyección geográfica">
+                <div class="section-title-wrap">
+                    <div class="badge">ANÁLISIS TERRITORIAL</div>
+                    <h3>Proyección Geográfica del Balotaje</h3>
+                    <div class="divider-col short"></div>
+                    <p class="section-desc">Distribución regional estimada de los votos basada en la geografía electoral de la primera vuelta y la composición político-ideológica de cada región.</p>
+                </div>
+
+                <div class="geo-grid">
+
+                    <div class="geo-card premium-card">
+                        <div class="geo-icon">🏙️</div>
+                        <h4>Bogotá D.C.</h4>
+                        <div class="geo-votes">3.1M votos emitidos</div>
+                        <div class="geo-bars">
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label blue">Espriella</span>
+                                <div class="geo-track"><div class="geo-fill geo-blue" style="width:38%"></div></div>
+                                <span class="geo-pct">38%</span>
+                            </div>
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label red">Cepeda</span>
+                                <div class="geo-track"><div class="geo-fill geo-red" style="width:52%"></div></div>
+                                <span class="geo-pct">52%</span>
+                            </div>
+                        </div>
+                        <div class="geo-note">Capital históricamente de izquierda</div>
+                    </div>
+
+                    <div class="geo-card premium-card">
+                        <div class="geo-icon">⛰️</div>
+                        <h4>Región Andina</h4>
+                        <div class="geo-votes">~9.2M votos emitidos</div>
+                        <div class="geo-bars">
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label blue">Espriella</span>
+                                <div class="geo-track"><div class="geo-fill geo-blue" style="width:48%"></div></div>
+                                <span class="geo-pct">48%</span>
+                            </div>
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label red">Cepeda</span>
+                                <div class="geo-track"><div class="geo-fill geo-red" style="width:42%"></div></div>
+                                <span class="geo-pct">42%</span>
+                            </div>
+                        </div>
+                        <div class="geo-note">Región más poblada; voto dividido</div>
+                    </div>
+
+                    <div class="geo-card premium-card">
+                        <div class="geo-icon">🌊</div>
+                        <h4>Región Caribe</h4>
+                        <div class="geo-votes">~4.8M votos emitidos</div>
+                        <div class="geo-bars">
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label blue">Espriella</span>
+                                <div class="geo-track"><div class="geo-fill geo-blue" style="width:58%"></div></div>
+                                <span class="geo-pct">58%</span>
+                            </div>
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label red">Cepeda</span>
+                                <div class="geo-track"><div class="geo-fill geo-red" style="width:32%"></div></div>
+                                <span class="geo-pct">32%</span>
+                            </div>
+                        </div>
+                        <div class="geo-note">Tierra natal de Espriella (Córdoba)</div>
+                    </div>
+
+                    <div class="geo-card premium-card">
+                        <div class="geo-icon">🌿</div>
+                        <h4>Región Pacífica</h4>
+                        <div class="geo-votes">~2.1M votos emitidos</div>
+                        <div class="geo-bars">
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label blue">Espriella</span>
+                                <div class="geo-track"><div class="geo-fill geo-blue" style="width:35%"></div></div>
+                                <span class="geo-pct">35%</span>
+                            </div>
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label red">Cepeda</span>
+                                <div class="geo-track"><div class="geo-fill geo-red" style="width:55%"></div></div>
+                                <span class="geo-pct">55%</span>
+                            </div>
+                        </div>
+                        <div class="geo-note">Fuerte base de voto progresista</div>
+                    </div>
+
+                    <div class="geo-card premium-card">
+                        <div class="geo-icon">🦜</div>
+                        <h4>Amazonía &amp; Orinoquia</h4>
+                        <div class="geo-votes">~0.8M votos emitidos</div>
+                        <div class="geo-bars">
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label blue">Espriella</span>
+                                <div class="geo-track"><div class="geo-fill geo-blue" style="width:45%"></div></div>
+                                <span class="geo-pct">45%</span>
+                            </div>
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label red">Cepeda</span>
+                                <div class="geo-track"><div class="geo-fill geo-red" style="width:38%"></div></div>
+                                <span class="geo-pct">38%</span>
+                            </div>
+                        </div>
+                        <div class="geo-note">Zonas de conflicto; voto mixto</div>
+                    </div>
+
+                    <div class="geo-card premium-card geo-diaspora">
+                        <div class="geo-icon">✈️</div>
+                        <h4>Colombianos en el exterior</h4>
+                        <div class="geo-votes">~96.000 votos emitidos</div>
+                        <div class="geo-bars">
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label blue">Espriella</span>
+                                <div class="geo-track"><div class="geo-fill geo-blue" style="width:30%"></div></div>
+                                <span class="geo-pct">30%</span>
+                            </div>
+                            <div class="geo-bar-wrap">
+                                <span class="geo-label red">Cepeda</span>
+                                <div class="geo-track"><div class="geo-fill geo-red" style="width:55%"></div></div>
+                                <span class="geo-pct">55%</span>
+                            </div>
+                        </div>
+                        <div class="geo-note">Diáspora con tendencia progresista</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ===== SECCIÓN DEL DOCUMENTO PDF ===== -->
+            <section class="doc-section" id="documento" aria-label="Documento de simulación">
+                <div class="section-title-wrap">
+                    <div class="badge">DOCUMENTO OFICIAL</div>
+                    <h3>Simulación Segunda Vuelta Presidencial Colombia</h3>
+                    <div class="divider-col short"></div>
+                    <p class="section-desc">Análisis matemático completo con la Matriz de Transferencias AtlasIntel, datos por región y proyecciones estadísticas de la segunda vuelta.</p>
+                </div>
+
+                <div class="doc-layout">
+                    <!-- Hallazgos clave del PDF -->
+                    <div class="doc-findings premium-card">
+                        <h4>📊 Hallazgos Clave del Modelo</h4>
+                        <ul class="findings-list">
+                            <li>
+                                <span class="finding-num">10.361.499</span>
+                                <span class="finding-desc">Votos de Espriella en 1ª vuelta — ventaja de 673.138 sobre Cepeda</span>
+                            </li>
+                            <li>
+                                <span class="finding-num">76.4%</span>
+                                <span class="finding-desc">De los votantes de Paloma Valencia irían con Espriella (base ideológica afín)</span>
+                            </li>
+                            <li>
+                                <span class="finding-num">35%</span>
+                                <span class="finding-desc">De los votantes de Fajardo se abstendría — el voto de centro es el más volátil</span>
+                            </li>
+                            <li>
+                                <span class="finding-num">80%</span>
+                                <span class="finding-desc">De los votantes en blanco / nulos probablemente no votarán en 2ª vuelta</span>
+                            </li>
+                            <li>
+                                <span class="finding-num">~3.6M</span>
+                                <span class="finding-desc">Votos totales en disputa entre los dos candidatos finalistas</span>
+                            </li>
+                        </ul>
+                        <button type="button" id="download-simulation-pdf" class="pdf-download-btn" style="cursor: pointer; border: 1px solid rgba(255,205,0,.3); outline: none;">
+                            📄 Descargar Reporte de Simulación (PDF)
+                        </button>
+                    </div>
+
+                    <!-- Tabla de la Matriz AtlasIntel -->
+                    <div class="matrix-card premium-card">
+                        <h4>🔢 Matriz de Transferencias AtlasIntel</h4>
+                        <div class="matrix-scroll">
+                            <table class="matrix-table">
+                                <thead>
+                                    <tr>
+                                        <th>Candidato</th>
+                                        <th>Votos 1ª V.</th>
+                                        <th class="col-blue">→ Espriella</th>
+                                        <th class="col-red">→ Cepeda</th>
+                                        <th class="col-gray">→ Abstención</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Paloma Valencia</td>
+                                        <td>1.639.685</td>
+                                        <td class="col-blue">76.4% <small>(1.252.679)</small></td>
+                                        <td class="col-red">4.4% <small>(72.146)</small></td>
+                                        <td class="col-gray">19.2% <small>(314.860)</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sergio Fajardo</td>
+                                        <td>1.009.073</td>
+                                        <td class="col-blue">31.0% <small>(312.813)</small></td>
+                                        <td class="col-red">34.0% <small>(343.085)</small></td>
+                                        <td class="col-gray">35.0% <small>(353.176)</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Claudia López</td>
+                                        <td>225.517</td>
+                                        <td class="col-blue">15.0% <small>(33.828)</small></td>
+                                        <td class="col-red">55.0% <small>(124.034)</small></td>
+                                        <td class="col-gray">30.0% <small>(67.655)</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Santiago Botero</td>
+                                        <td>206.140</td>
+                                        <td class="col-blue">40.0% <small>(82.456)</small></td>
+                                        <td class="col-red">30.0% <small>(61.842)</small></td>
+                                        <td class="col-gray">30.0% <small>(61.842)</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Otros minoritarios</td>
+                                        <td>148.094</td>
+                                        <td class="col-blue">35.0% <small>(51.833)</small></td>
+                                        <td class="col-red">25.0% <small>(37.024)</small></td>
+                                        <td class="col-gray">40.0% <small>(59.238)</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Voto en blanco/nulos</td>
+                                        <td>406.809</td>
+                                        <td class="col-blue">10.0% <small>(40.681)</small></td>
+                                        <td class="col-red">10.0% <small>(40.681)</small></td>
+                                        <td class="col-gray">80.0% <small>(325.447)</small></td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr class="matrix-total">
+                                        <td><strong>TOTAL</strong></td>
+                                        <td><strong>3.635.318</strong></td>
+                                        <td class="col-blue"><strong>+1.774.290</strong></td>
+                                        <td class="col-red"><strong>+678.812</strong></td>
+                                        <td class="col-gray"><strong>1.182.218</strong></td>
+                                    </tr>
+                                    <tr class="matrix-final">
+                                        <td colspan="2"><strong>Proyección Final</strong></td>
+                                        <td class="col-blue"><strong>12.135.789</strong></td>
+                                        <td class="col-red"><strong>10.367.173</strong></td>
+                                        <td colspan="1" class="col-gray"><small>Abstención estimada</small></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <p class="matrix-note">* Basado en el modelo probabilístico AtlasIntel de transferencias de voto. Los porcentajes son estimaciones estadísticas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== SECCIÓN DE FUENTES Y VIDEOS ===== -->
+            <section class="sources-section" id="fuentes" aria-label="Fuentes y análisis">
+                <div class="section-title-wrap">
+                    <div class="badge">INVESTIGACIÓN Y CONTEXTO</div>
+                    <h3>Análisis y Fuentes Oficiales</h3>
+                    <div class="divider-col short"></div>
+                </div>
+
+                <div class="media-grid">
+
+                    <!-- VIDEO 1 -->
+                    <a href="https://www.youtube.com/watch?v=EjEjvGq7B6M" target="_blank" rel="noopener" class="media-card video" id="video-1">
+                        <div class="media-thumb">
+                            <img src="https://img.youtube.com/vi/EjEjvGq7B6M/hqdefault.jpg"
+                                 alt="Proyección Noticias Caracol"
+                                 onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #1e3a5f, #0a0f18)'">
+                            <div class="play-overlay">
+                                <div class="play-btn">▶</div>
+                            </div>
+                        </div>
+                        <div class="media-content">
+                            <span class="media-tag">📺 Análisis Político</span>
+                            <h4>Caracol: Proyección Segunda Vuelta</h4>
+                            <p>Análisis detallado de alianzas estratégicas y transferencia de votos para la segunda vuelta presidencial.</p>
+                        </div>
+                    </a>
+
+                    <!-- VIDEO 2 -->
+                    <a href="https://www.youtube.com/watch?v=PpHsT16y5qU" target="_blank" rel="noopener" class="media-card video" id="video-2">
+                        <div class="media-thumb">
+                            <img src="https://img.youtube.com/vi/PpHsT16y5qU/hqdefault.jpg"
+                                 alt="El pulso por los votos del centro"
+                                 onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #3b1e5f, #0a0f18)'">
+                            <div class="play-overlay">
+                                <div class="play-btn">▶</div>
+                            </div>
+                        </div>
+                        <div class="media-content">
+                            <span class="media-tag">📺 Semana</span>
+                            <h4>El pulso por los votos del centro</h4>
+                            <p>¿Hacia dónde irán los 1.009.073 votos de Fajardo? Análisis del voto moderado y de centro.</p>
+                        </div>
+                    </a>
+
+                    <!-- VIDEO 3 -->
+                    <a href="https://www.youtube.com/watch?v=F5vwPfGHLvc" target="_blank" rel="noopener" class="media-card video" id="video-3">
+                        <div class="media-thumb">
+                            <img src="https://img.youtube.com/vi/F5vwPfGHLvc/hqdefault.jpg"
+                                 alt="Análisis transferencia votos Paloma Valencia"
+                                 onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #1e4f3f, #0a0f18)'">
+                            <div class="play-overlay">
+                                <div class="play-btn">▶</div>
+                            </div>
+                        </div>
+                        <div class="media-content">
+                            <span class="media-tag">📺 Debate &amp; Análisis</span>
+                            <h4>¿Adónde van los votos de Paloma?</h4>
+                            <p>Análisis de la transferencia de los 1.6 millones de votos del Centro Democrático hacia la segunda vuelta.</p>
+                        </div>
+                    </a>
+
+                    <!-- REGISTRADURÍA -->
+                    <a href="https://resultados.registraduria.gov.co/resultados/0/00" target="_blank" rel="noopener" class="media-card document" id="link-registraduria">
+                        <div class="media-thumb doc-bg">
+                            <div class="doc-icon-big">🏛️</div>
+                        </div>
+                        <div class="media-content">
+                            <span class="media-tag">📋 Fuente Oficial</span>
+                            <h4>Registraduría Nacional del Estado Civil</h4>
+                            <p>Resultados oficiales y definitivos del boletín de primera vuelta. Datos exactos escrutados al 100%.</p>
+                        </div>
+                    </a>
+
+                    <!-- ATLASINTL / ENCUESTAS -->
+                    <a href="https://atlasinteligencia.com" target="_blank" rel="noopener" class="media-card document" id="link-atlasintl">
+                        <div class="media-thumb doc-bg" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                            <div class="doc-icon-big">📊</div>
+                        </div>
+                        <div class="media-content">
+                            <span class="media-tag">📊 Modelo Predictivo</span>
+                            <h4>AtlasIntel — Modelo de Transferencia</h4>
+                            <p>Empresa de análisis de datos que generó la matriz de transferencias de votos utilizada en este simulador.</p>
+                        </div>
+                    </a>
+
+                    <!-- PDF DOWNLOAD -->
+                    <a href="#" class="media-card document" id="link-pdf">
+                        <div class="media-thumb doc-bg" style="background: linear-gradient(135deg, #2d1b00, #0a0f18);">
+                            <div class="doc-icon-big">📄</div>
+                        </div>
+                        <div class="media-content">
+                            <span class="media-tag">📄 Reporte PDF Dinámico</span>
+                            <h4>Descargar Simulación La Guaca</h4>
+                            <p>Genera un documento PDF personalizado con tus alianzas actuales, proyecciones finales y análisis detallado.</p>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div class="divider-col"></div>
+            <div class="footer-content">
+                <div class="footer-logo">La Guaca</div>
+                <p>Simulador Electoral · Análisis de Probabilidades · Colombia 2026</p>
+                <p class="disclaimer">Los resultados de este simulador son proyecciones matemáticas con base en la transferencia de votos ingresada. No representan predicciones definitivas del resultado electoral. Datos de primera vuelta tomados de la Registraduría Nacional del Estado Civil.</p>
+                <div class="footer-links">
+                    <a href="https://resultados.registraduria.gov.co" target="_blank" rel="noopener">Registraduría Nacional</a>
+                    <span>·</span>
+                    <a href="#" id="link-footer-pdf">Descargar Simulación (PDF)</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="app.js"></script>
+
+    <!-- Vercel Analytics (funciona sin npm en HTML puro) -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
